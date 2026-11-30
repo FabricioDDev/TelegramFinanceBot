@@ -9,7 +9,7 @@ public class VoiceSpendDbContextFactory : IDesignTimeDbContextFactory<VoiceSpend
     {
         var optionsBuilder = new DbContextOptionsBuilder<VoiceSpendDbContext>();
 
-        var connectionString = "Server=localhost;Database=voicespend_db;Uid=root;Pwd=root;";
+        var connectionString = "Server=localhost;Database=voicespend_db;Uid=user;Pwd=contrasenia;";
 
         optionsBuilder.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString));
 
