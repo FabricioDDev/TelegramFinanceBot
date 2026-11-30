@@ -21,9 +21,13 @@ namespace voiceSpend.Dominio.Data
         {
             base.OnModelCreating(modelBuilder);
 
-            modelBuilder.Entity<Transaccion>()
-                .Property(t => t.Monto)
-                .HasPrecision(18, 2);
+            modelBuilder.Entity<Transaccion>(entity =>
+            {
+                entity.Property(t => t.Monto)
+                    .HasPrecision(18, 2);
+
+                entity.HasIndex(t => new { t.IdUsuarioTelegram, t.Fecha });
+            });
         }
     }
 }

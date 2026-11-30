@@ -85,6 +85,8 @@ namespace voiceSpend.Dominio.Migrations
 
                     b.HasIndex("UsuarioId");
 
+                    b.HasIndex("IdUsuarioTelegram", "Fecha");
+
                     b.ToTable("Transacciones");
                 });
 

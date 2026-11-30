@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Telegram.Bot;
 using voiceSpend.Dominio.Data;
+using voiceSpend.Dominio.Repositorios;
 using voiceSpend.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -23,7 +24,11 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+
+builder.Services.AddScoped<ITransaccionRepository, TransaccionRepository>();
+
 var app = builder.Build();
+
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
